@@ -978,9 +978,9 @@ dependencies = [
 
 [[package]]
 name = "daachorse"
-version = "5.1.0"
+version = "5.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6662915a20ca97f4c293df4b589dda442f852429f50fda4f1d779f12cb7fe98f"
+checksum = "2f2bc6ba4f7b08bbc66f81b797ff894df8e765fc0119820369d17c96d6dd0d0d"
 
 [[package]]
 name = "darling"

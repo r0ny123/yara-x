@@ -31,7 +31,7 @@ resolver = "3"
 
 
 [workspace.dependencies]
-daachorse = "5.1.0"
+daachorse = "5.2.0"
 annotate-snippets = "0.12.18"
 anyhow = "1.0.105"
 hex = "0.4.3"

@@ -2505,6 +2505,34 @@ fn test_rules_serialization() {
 }
 
 #[test]
+fn test_rules_serialization_many_patterns() {
+    let mut patterns = String::new();
+    let mut data = Vec::new();
+
+    for i in 0..1000_u16 {
+        let [a, b] = i.to_le_bytes();
+        patterns.push_str(&format!("$ = {{ {a:02X} {b:02X} AA BB }}\n"));
+        data.extend([a, b, 0xAA, 0xBB]);
+    }
+
+    let rules = compile(
+        format!("rule test {{ strings: {patterns} condition: all of them }}")
+            .as_str(),
+    )
+    .unwrap();
+
+    let deserialized = Rules::deserialize(rules.serialize().unwrap()).unwrap();
+
+    for rules in [&rules, &deserialized] {
+        let mut scanner = Scanner::new(rules);
+        assert_eq!(scanner.scan(&data).unwrap().matching_rules().len(), 1);
+        // Without the last byte one of the patterns doesn't match.
+        let data = &data[..data.len() - 1];
+        assert_eq!(scanner.scan(data).unwrap().matching_rules().len(), 0);
+    }
+}
+
+#[test]
 fn test_rules_matches_many() {
     let mut compiler = Compiler::new();
     compiler

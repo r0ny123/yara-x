@@ -95,8 +95,15 @@ impl AhoCorasick {
     where
         I: Iterator<Item = &'a [u8]> + ExactSizeIterator,
     {
-        // Teddy only works from 1 to 64 patterns.
         let len = patterns.len();
+        // With many patterns daachorse is faster if it looks up each pair of
+        // bytes in a table. The table takes 256KB and it isn't serialized, so
+        // it must be built again after deserializing the rules.
+        if len >= 1000 {
+            self.daachorse.cache_byte_pairs();
+        }
+
+        // Teddy only works from 1 to 64 patterns.
         if len == 0 || len > 64 {
             self.teddy = None;
             return;
